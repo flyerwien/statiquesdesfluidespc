@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statique des Fluides - Fiche de Révision</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            margin: -30px -30px 30px -30px;
+            border-radius: 0 0 30px 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+            margin: 25px 0 15px 0;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #34495e;
+            margin: 20px 0 10px 0;
+            font-size: 1.4rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .chapter {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px solid #eaeaea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .chapter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .formula {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .exercise {
+            background: #e8f4fc;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .solution {
+            background: #e8f6f3;
+            border-left: 5px solid #27ae60;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+            display: none;
+        }
+
+        .solution.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn-solution {
+            background: #27ae60;
+        }
+
+        .btn-solution:hover {
+            background: #219653;
+        }
+
+        .tip-box {
+            background: #fff9e6;
+            border-left: 5px solid #f1c40f;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .conversion-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .conversion-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .formula-box {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Statique des Fluides</h1>
+            <p class="subtitle">Fiche de révision complète - Première Spécialité Physique-Chimie</p>
+        </header>
+
+        <!-- CHAPITRE 1 -->
+        <div class="chapter">
+            <h2>I. Notions Fondamentales</h2>
+            
+            <h3>1.1 Définition d'un fluide</h3>
+            <p>Un <span class="highlight">fluide</span> est une substance qui peut s'écouler :</p>
+            <ul style="margin-left: 20px; margin: 15px 0 15px 20px;">
+                <li><strong>Liquides</strong> : eau, huile, mercure...</li>
+                <li><strong>Gaz</strong> : air, hélium, vapeur d'eau...</li>
+            </ul>
+            <p>À l'échelle macroscopique, un fluide au repos n'a pas de mouvement d'ensemble.</p>
+
+            <h3>1.2 Grandeurs physiques</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grandeur</th>
+                        <th>Symbole</th>
+                        <th>Unité SI</th>
+                        <th>Signification microscopique</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Température</strong></td>
+                        <td>T</td>
+                        <td>Kelvin (K)</td>
+                        <td>Agitation des particules</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pression</strong></td>
+                        <td>P</td>
+                        <td>Pascal (Pa)</td>
+                        <td>Chocs des particules sur les parois</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Masse volumique</strong></td>
+                        <td>ρ (rho)</td>
+                        <td>kg/m³</td>
+                        <td>Proximité des particules</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="formula-box">
+                <p>Conversion température :</p>
+                <div class="formula">T(K) = θ(°C) + 273</div>
+                <p>Exemple : 20°C = 293 K</p>
+            </div>
+        </div>
+
+        <!-- CHAPITRE 2 -->
+        <div class="chapter">
+            <h2>II. La Pression</h2>
+            
+            <div class="formula-box">
+                <p>Définition fondamentale :</p>
+                <div class="formula">P = F / S</div>
+                <p>• P : pression en Pascal (Pa)</p>
+                <p>• F : force pressante en Newton (N)</p>
+                <p>• S : surface en mètre carré (m²)</p>
+            </div>
+
+            <h3>2.1 Unités de pression</h3>
+            <div class="conversion-box">
+                <div class="conversion-item">
+                    <strong>Pascal (Pa)</strong><br>
+                    1 Pa = 1 N/m²
+                </div>
+                <div class="conversion-item">
+                    <strong>Bar (bar)</strong><br>
+                    1 bar = 100 000 Pa = 10⁵ Pa
+                </div>
+                <div class="conversion-item">
+                    <strong>Hectopascal (hPa)</strong><br>
+                    1 hPa = 100 Pa = 1 mbar
+                </div>
+                <div class="conversion-item">
+                    <strong>Atmosphère (atm)</strong><br>
+                    1 atm ≈ 1,013 bar
+                </div>
+            </div>
+
+            <div class="formula-box">
+                <p>Pression atmosphérique normale :</p>
+                <div class="formula">P<sub>atm</sub> = 1 013 hPa = 1,013 bar = 101 300 Pa</div>
+            </div>
+        </div>
+
+        <!-- CHAPITRE 3 -->
+        <div class="chapter">
+            <h2>III. Loi Fondamentale de la Statique des Fluides</h2>
+            <p><em>Pour un fluide incompressible (liquide) au repos</em></p>
+            
+            <div class="formula-box">
+                <div class="formula">P₂ - P₁ = ρ × g × (z₁ - z₂)</div>
+                <p>Ou sous forme simplifiée :</p>
+                <div class="formula">P₂ = P₁ + ρ × g × h</div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Description</th>
+                        <th>Unité</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>P₁, P₂</td>
+                        <td>Pressions aux points 1 et 2</td>
+                        <td>Pascal (Pa)</td>
+                    </tr>
+                    <tr>
+                        <td>ρ (rho)</td>
+                        <td>Masse volumique du fluide</td>
+                        <td>kg/m³</td>
+                    </tr>
+                    <tr>
+                        <td>g</td>
+                        <td>Intensité de pesanteur</td>
+                        <td>N/kg ≈ 9,81 N/kg</td>
+                    </tr>
+                    <tr>
+                        <td>z₁, z₂</td>
+                        <td>Altitudes des points</td>
+                        <td>mètre (m)</td>
+                    </tr>
+                    <tr>
+                        <td>h</td>
+                        <td>Différence de profondeur</td>
+                        <td>mètre (m)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                <strong>⚠️ Points importants :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>La pression <strong>augmente</strong> avec la profondeur</li>
+                    <li>Sur un même plan horizontal, la pression est <strong>identique</strong></li>
+                    <li>La variation ne dépend <strong>pas</strong> de la forme du récipient</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CHAPITRE 4 -->
+        <div class="chapter">
+            <h2>IV. Loi de Boyle-Mariotte</h2>
+            <p><em>Pour un gaz parfait à température constante</em></p>
+            
+            <div class="formula-box">
+                <div class="formula">P × V = constante</div>
+                <p>Ou :</p>
+                <div class="formula">P₁V₁ = P₂V₂</div>
+            </div>
+
+            <h3>Interprétation</h3>
+            <ul style="margin-left: 20px; margin: 15px 0;">
+                <li>Si <strong>V diminue</strong> → <strong>P augmente</strong> (compression)</li>
+                <li>Si <strong>V augmente</strong> → <strong>P diminue</strong> (détente)</li>
+                <li>P et V sont <strong>inversement proportionnels</strong></li>
+            </ul>
+
+            <h3>Conditions d'application</h3>
+            <ul style="margin-left: 20px; margin: 15px 0;">
+                <li>Gaz parfait (approximation valable pour l'air)</li>
+                <li>Température constante</li>
+                <li>Quantité de matière constante</li>
+            </ul>
+        </div>
+
+        <!-- EXERCICES -->
+        <div class="chapter">
+            <h2>📝 Exercices d'Application</h2>
+            
+            <!-- Exercice 1 -->
+            <div class="exercise">
+                <h3>Exercice 1 : Le piston de moteur</h3>
+                <p>Quelle force s'exerce sur un piston de voiture lors de l'explosion du mélange ?</p>
+                <p><strong>Données :</strong></p>
+                <ul>
+                    <li>Surface du piston : S₁ = 6 cm²</li>
+                    <li>Pression dans la chambre : P₁ = 35 bar</li>
+                </ul>
+                <button class="btn btn-solution" onclick="toggleSolution('sol1')">
+                    Voir la correction
+                </button>
+            </div>
+
+            <div id="sol1" class="solution">
+                <h4>Correction :</h4>
+                <p><strong>1. Conversion des unités :</strong></p>
+                <p>S₁ = 6 cm² = 6 × 10⁻⁴ m² = 0,0006 m²</p>
+                <p>P₁ = 35 bar = 35 × 10⁵ Pa = 3 500 000 Pa</p>
+                
+                <p><strong>2. Application de la formule P = F/S :</strong></p>
+                <p>F = P × S = 3 500 000 × 0,0006 = 2 100 N</p>
+                
+                <p><strong>3. Réponse :</strong></p>
+                <div class="formula-box">
+                    <div class="formula">F = 2,1 kN</div>
+                </div>
+            </div>
+
+            <!-- Exercice 2 -->
+            <div class="exercise">
+                <h3>Exercice 2 : Pneu de voiture</h3>
+                <p>Un pneu correctement gonflé a un volume de 11,4 L pour une pression interne de 2,2 bar. Après chargement, le volume devient 10,6 L. Quelle est la nouvelle pression ?</p>
+                <button class="btn btn-solution" onclick="toggleSolution('sol2')">
+                    Voir la correction
+                </button>
+            </div>
+
+            <div id="sol2" class="solution">
+                <h4>Correction :</h4>
+                <p><strong>1. Données :</strong></p>
+                <p>V₁ = 11,4 L ; P₁ = 2,2 bar ; V₂ = 10,6 L</p>
+                
+                <p><strong>2. Application de Boyle-Mariotte :</strong></p>
+                <p>P₁V₁ = P₂V₂</p>
+                <p>2,2 × 11,4 = P₂ × 10,6</p>
+                
+                <p><strong>3. Calcul :</strong></p>
+                <p>P₂ = (2,2 × 11,4) / 10,6</p>
+                <p>P₂ = 25,08 / 10,6 ≈ 2,37 bar</p>
+                
+                <p><strong>4. Réponse :</strong></p>
+                <div class="formula-box">
+                    <div class="formula">P₂ ≈ 2,37 bar</div>
+                </div>
+            </div>
+
+            <!-- Exercice 3 -->
+            <div class="exercise">
+                <h3>Exercice 3 : Plongée sous-marine</h3>
+                <p>Un plongeur descend à 20 m de profondeur dans l'eau de mer (ρ = 1025 kg/m³).</p>
+                <p><strong>Questions :</strong></p>
+                <ol>
+                    <li>Calculer la pression absolue à 20 m</li>
+                    <li>Un ballon de 5 L en surface est emmené à cette profondeur. Quel sera son volume à 20 m ?</li>
+                </ol>
+                <button class="btn btn-solution" onclick="toggleSolution('sol3')">
+                    Voir la correction
+                </button>
+            </div>
+
+            <div id="sol3" class="solution">
+                <h4>Correction :</h4>
+                <p><strong>1. Pression absolue à 20 m :</strong></p>
+                <p>P<sub>abs</sub> = P<sub>atm</sub> + ρ × g × h</p>
+                <p>P<sub>abs</sub> = 101 300 + (1025 × 9,81 × 20)</p>
+                <p>P<sub>abs</sub> = 101 300 + 201 105 = 302 405 Pa</p>
+                <p>Soit environ 3,02 bar</p>
+                
+                <p><strong>2. Volume du ballon à 20 m :</strong></p>
+                <p>P₁V₁ = P₂V₂</p>
+                <p>1 × 5 = 3,02 × V₂</p>
+                <p>V₂ = 5 / 3,02 ≈ 1,66 L</p>
+                
+                <p><strong>Réponses :</strong></p>
+                <div class="formula-box">
+                    <div class="formula">1. P_abs ≈ 3,02 bar</div>
+                    <div class="formula">2. V₂ ≈ 1,66 L</div>
+                </div>
+            </div>
+
+            <!-- Plus d'exercices -->
+            <div style="margin-top: 30px;">
+                <h3>Exercices supplémentaires</h3>
+                <button class="btn" onclick="toggleSolution('moreExos')">
+                    Voir plus d'exercices
+                </button>
+                
+                <div id="moreExos" class="solution">
+                    <h4>Exercice 4 : Calcul de profondeur</h4>
+                    <p>À quelle profondeur dans l'eau la pression absolue est-elle de 2,5 bar ?</p>
+                    
+                    <h4>Exercice 5 : Le ballon sonde</h4>
+                    <p>Un ballon sonde contient 50 m³ d'hélium au sol (1,013 bar). À 10 km d'altitude, la pression est de 0,26 bar. Quel est son volume si la température est constante ?</p>
+                    
+                    <h4>Exercice 6 : Le barrage</h4>
+                    <p>Un barrage retient 30 m d'eau. Une vanne de 2 m² est située à 5 m du fond. Calculer la force exercée sur cette vanne.</p>
+                    
+                    <h4>Exercice 7 : Deux liquides non miscibles</h4>
+                    <p>Un récipient contient 15 cm d'huile (ρ=850 kg/m³) sur 25 cm d'eau. Calculer la pression au fond.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONSEILS -->
+        <div class="chapter">
+            <h2>🎯 Conseils pour le Contrôle</h2>
+            
+            <div class="tip-box">
+                <h3>Méthodologie en 6 étapes :</h3>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Lire</strong> attentivement l'énoncé</li>
+                    <li><strong>Convertir</strong> toutes les données en unités SI</li>
+                    <li><strong>Identifier</strong> le type de fluide (liquide/gaz)</li>
+                    <li><strong>Schématiser</strong> la situation</li>
+                    <li><strong>Appliquer</strong> la formule adéquate</li>
+                    <li><strong>Vérifier</strong> la cohérence du résultat</li>
+                </ol>
+            </div>
+
+            <h3>Pièges à éviter</h3>
+            <ul style="margin-left: 20px; margin: 15px 0;">
+                <li>❌ Oublier les conversions (cm² → m², bar → Pa)</li>
+                <li>❌ Confondre pression absolue et relative</li>
+                <li>❌ Appliquer Boyle-Mariotte à un liquide</li>
+                <li>❌ Mauvais signe pour les différences d'altitude</li>
+            </ul>
+
+            <h3>Vérifications rapides</h3>
+            <ul style="margin-left: 20px; margin: 15px 0;">
+                <li>✓ Pression toujours > 0</li>
+                <li>✓ Unité correcte</li>
+                <li>✓ Ordre de grandeur plausible</li>
+                <li>✓ Réponse cohérente avec le contexte</li>
+            </ul>
+        </div>
+
+        <!-- FORMULAIRE -->
+        <div class="chapter">
+            <h2>📋 Formulaire Récapitulatif</h2>
+            
+            <div class="conversion-box">
+                <div class="conversion-item">
+                    <strong>Pression</strong><br>
+                    P = F/S
+                </div>
+                <div class="conversion-item">
+                    <strong>Statique des fluides</strong><br>
+                    P₂ = P₁ + ρgh
+                </div>
+                <div class="conversion-item">
+                    <strong>Boyle-Mariotte</strong><br>
+                    P₁V₁ = P₂V₂
+                </div>
+                <div class="conversion-item">
+                    <strong>Température</strong><br>
+                    T(K) = θ(°C) + 273
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px;">Valeurs à connaître</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Valeur</th>
+                        <th>Symbole</th>
+                        <th>Valeur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pression atmosphérique</td>
+                        <td>P<sub>atm</sub></td>
+                        <td>101 300 Pa = 1,013 bar</td>
+                    </tr>
+                    <tr>
+                        <td>Intensité de pesanteur</td>
+                        <td>g</td>
+                        <td>9,81 N/kg</td>
+                    </tr>
+                    <tr>
+                        <td>Masse volumique eau</td>
+                        <td>ρ<sub>eau</sub></td>
+                        <td>1000 kg/m³</td>
+                    </tr>
+                    <tr>
+                        <td>Masse volumique air</td>
+                        <td>ρ<sub>air</sub></td>
+                        <td>≈ 1,2 kg/m³</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>Fiche de révision complète - Statique des Fluides</p>
+            <p>ca va le faire camil </p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            solution.classList.toggle('show');
+            
+            const button = event.target;
+            if (solution.classList.contains('show')) {
+                button.textContent = 'Masquer la correction';
+            } else {
+                button.textContent = 'Voir la correction';
+            }
+        }
+
+        // Afficher toutes les corrections (pour impression)
+        function showAllSolutions() {
+            const solutions = document.querySelectorAll('.solution');
+            solutions.forEach(solution => {
+                solution.classList.add('show');
+            });
+            
+            const buttons = document.querySelectorAll('.btn-solution');
+            buttons.forEach(button => {
+                button.textContent = 'Masquer la correction';
+            });
+            
+            alert('Toutes les corrections sont affichées !');
+        }
+
+        // Pour l'impression
+        function prepareForPrint() {
+            showAllSolutions();
+            window.print();
+        }
+    </script>
+</body>
+</html>
